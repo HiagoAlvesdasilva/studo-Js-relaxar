@@ -6,8 +6,11 @@ const banner = document.querySelector('.app__image');
 const titulo = document.querySelector('.app__title');
 const botoes = document.querySelectorAll('.app__card-button');
 const musicaFocoInput = document.getElementById('alternar-musica');
-
 const musica = new Audio('sons/luna-rise-part-one.mp3');
+const somPlay = new Audio('sons/play.wav');
+const somPause = new Audio('sons/pause.mp3');
+const somFim = new Audio('sons/beep.mp3');
+const startPauseBt = document.querySelector('#start-pause');
 
 musica.loop = true;
 musicaFocoInput.addEventListener('change', () => {
@@ -18,6 +21,8 @@ musicaFocoInput.addEventListener('change', () => {
         }
 })
 
+let tempoDecorridoEmSegundos = 5;
+let intervaloID = null;
 
 focoBt.addEventListener('click', () => {
     alterarContexto('foco');
@@ -56,4 +61,29 @@ function alterarContexto(contexto){
         default:
             break;
     }    
+}
+const contagemRegressiva = () =>{
+    if(tempoDecorridoEmSegundos <= 0){
+        parar();
+        somFim.play();
+        return;
+    }
+    tempoDecorridoEmSegundos -= 1;
+    console.log('Temporizador='+tempoDecorridoEmSegundos);
+}
+startPauseBt.addEventListener('click',iniciarOuPausar);
+
+function iniciarOuPausar(){
+    if(intervaloID){
+        somPause.play();
+        parar();
+        return;
+    }
+    somPlay.play();
+    intervaloID = setInterval(contagemRegressiva, 1000)
+}
+
+function parar(){
+    clearInterval(intervaloID);
+    intervaloID = null;
 }
