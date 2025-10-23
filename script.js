@@ -87,7 +87,7 @@ function iniciarOuPausar(){
     iniciarOuPausarBt.textContent = "Pausar";
     iconeIniciarOuPausarBt.setAttribute('src', './imagens/pause.png');
     somPlay.play();
-    intervaloID = setInterval(contagemRegressiva, 1000)
+    intervaloID = setInterval(contagemRegressiva, 1000);
 }
 
 function parar(){
