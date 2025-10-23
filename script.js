@@ -12,6 +12,8 @@ const somPause = new Audio('sons/pause.mp3');
 const somFim = new Audio('sons/beep.mp3');
 const startPauseBt = document.querySelector('#start-pause');
 const iniciarOuPausarBt = document.querySelector('#start-pause span');
+const iconeIniciarOuPausarBt = document.querySelector('.app__card-primary-butto-icon');
+
 
 musica.loop = true;
 let tempoDecorridoEmSegundos = 5;
@@ -82,11 +84,15 @@ function iniciarOuPausar(){
         parar();
         return;
     }
+    iniciarOuPausarBt.textContent = "Pausar";
+    iconeIniciarOuPausarBt.setAttribute('src', './imagens/pause.png');
     somPlay.play();
     intervaloID = setInterval(contagemRegressiva, 1000)
 }
 
 function parar(){
     clearInterval(intervaloID);
+    iniciarOuPausarBt.textContent = "Começar";
+    iconeIniciarOuPausarBt.setAttribute('src', './imagens/play_arrow.png');
     intervaloID = null;
 }
