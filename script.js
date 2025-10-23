@@ -13,10 +13,11 @@ const somFim = new Audio('sons/beep.mp3');
 const startPauseBt = document.querySelector('#start-pause');
 const iniciarOuPausarBt = document.querySelector('#start-pause span');
 const iconeIniciarOuPausarBt = document.querySelector('.app__card-primary-butto-icon');
+const tempoNaTela = document.querySelector('#timer');
 
 
 musica.loop = true;
-let tempoDecorridoEmSegundos = 5;
+let tempoDecorridoEmSegundos = 1500;
 let intervaloID = null;
 
 musicaFocoInput.addEventListener('change', () => {
@@ -45,6 +46,7 @@ longoBt.addEventListener('click', () => {
 })
 
 function alterarContexto(contexto){
+    mostrarTempo();
     botoes.forEach(function (contexto){
         contexto.classList.remove('active');
     })
@@ -75,6 +77,7 @@ const contagemRegressiva = () =>{
     }
     tempoDecorridoEmSegundos -= 1;
     console.log('Temporizador='+tempoDecorridoEmSegundos);
+    mostrarTempo();
 }
 startPauseBt.addEventListener('click',iniciarOuPausar);
 
@@ -96,3 +99,11 @@ function parar(){
     iconeIniciarOuPausarBt.setAttribute('src', './imagens/play_arrow.png');
     intervaloID = null;
 }
+
+function mostrarTempo(){
+    const tempo = new Date(tempoDecorridoEmSegundos * 1000);
+    const tempoFormatado = tempo.toLocaleTimeString('pa-Br', {minute: '2-digit', second: '2-digit'})
+    tempoNaTela.innerHTML = `${tempoFormatado}`;
+}
+
+mostrarTempo();
