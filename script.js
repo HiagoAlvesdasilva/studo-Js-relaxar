@@ -11,8 +11,12 @@ const somPlay = new Audio('sons/play.wav');
 const somPause = new Audio('sons/pause.mp3');
 const somFim = new Audio('sons/beep.mp3');
 const startPauseBt = document.querySelector('#start-pause');
+const iniciarOuPausarBt = document.querySelector('#start-pause span');
 
 musica.loop = true;
+let tempoDecorridoEmSegundos = 5;
+let intervaloID = null;
+
 musicaFocoInput.addEventListener('change', () => {
     if(musica.paused) {
             musica.play()
@@ -21,8 +25,7 @@ musicaFocoInput.addEventListener('change', () => {
         }
 })
 
-let tempoDecorridoEmSegundos = 5;
-let intervaloID = null;
+
 
 focoBt.addEventListener('click', () => {
     alterarContexto('foco');
